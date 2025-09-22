@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Simple Interest Calculator</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body class="page-about">
+		<div class="wrap">
+			<div class="nav-container">
+				<table class="nav-table" role="presentation">
+					<tr>
+						<td>
+							<a class="nav-link" href="index.html">Home</a>
+						</td>
+						<td>
+							<a class="nav-link" href="about.html">About Us</a>
+						</td>
+						<td>
+							<a class="nav-link" href="education.html"
+								>Education</a
+							>
+						</td>
+						<td>
+							<a class="nav-link" href="skills.html">Skills</a>
+						</td>
+						<td>
+							<a class="nav-link" href="lists.html">Lists</a>
+						</td>
+						<td>
+							<a class="nav-link" href="formats.html"
+								>Formatting</a
+							>
+						</td>
+						<td>
+							<a class="nav-link" href="tables.html"
+								>Tables</a
+							>
+						</td>
+						<td>
+							<a class="nav-link" href="media.html">Media</a>
+						</td>
+						<td>
+							<a class="nav-link" href="review.html">Review</a>
+						</td>
+						<td>
+							<a class="nav-link" href="login.html">Login</a>
+						</td>
+						<td>
+							<a class="nav-link" href="signup.html">Sign Up</a>
+						</td>
+						<td>
+							<a class="nav-link" href="contact.html">Contact</a>
+						</td>
+						<td>
+							<a class="nav-link" href="tablegenerator.html"
+								>Table Generator</a
+							>
+						</td>
+						<td>
+							<a
+								class="nav-link active"
+								href="simpleinterestcalculator.html"
+								>Simple Interest Calculator</a
+							>
+						</td>
+						<td>
+                        <a class="nav-link" href="calculator.php">Calculator Using PHP</a>
+                    </td>
+					</tr>
+				</table>
+			</div>
+			<div class="card">
+				<h1 class="section-title">Simple Interest Calculator</h1>
+				<label for="p">Principal Amount ($): </label>
+				<input type="range" min="100" max="10000" id="p" oninput="cal()" />
+				<span id="slider1">1000</span>
+				<br />
+				<label for="r">Rate (%): </label>
+				<input type="range" min="1" max="100" id="r" oninput="cal()" />
+				<span id="slider2">5</span>
+				<br />
+				<label for="t">Time (years): </label>
+				<input
+					type="number"
+					name="hi"
+					id="t"
+					oninput="cal()"
+					min="1"
+					required
+				/>
+				<br />
+				<p>Simple Interest:</p>
+				<br />
+			</div>
+		<script>
+			function cal() {
+				document.getElementById("slider1").innerText =
+					document.getElementById("p").value;
+				document.getElementById("slider2").innerText =
+					document.getElementById("r").value;
+				let principal = document.getElementById("p").value;
+				let rate = document.getElementById("r").value;
+				let time = document.getElementById("t").value;
+				if (!time || isNaN(time) || time <= 0) {
+					document.querySelector("p").innerText = "Invalid Entry!";
+					return;
+				}
+				let s = (principal * rate * time) / 100;
+				if (isNaN(s)) {
+					document.querySelector("p").innerText = "Invalid Entry!";
+					return;
+				}
+				document.querySelector("p").innerText =
+					"Simple Interest: $" + s;
+			}
+		</script>
+	</body>
+</html>

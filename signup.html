@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Sign Up</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body class="page-signup">
+		<div class="topnav" id="navWrap"></div>
+
+		<div class="wrap main-wrap">
+			<main class="card">
+				<h2 class="section-title">Create account</h2>
+				<form
+					onsubmit="event.preventDefault();alert('Demo sign up — implement server to register')"
+				>
+					<label for="fullname">Full name</label>
+					<input
+						id="fullname"
+						name="fullname"
+						type="text"
+						placeholder="Your name"
+						required
+					/>
+
+					<label for="email">Email</label>
+					<input
+						id="email"
+						name="email"
+						type="email"
+						placeholder="you@example.com"
+						required
+					/>
+
+					<label for="pw">Choose password</label>
+					<input
+						id="pw"
+						name="password"
+						type="password"
+						placeholder="At least 8 characters"
+						minlength="8"
+						required
+					/>
+
+					<label for="role">Role</label>
+					<select id="role" name="role">
+						<option>Student</option>
+						<option>Developer</option>
+						<option>Mentor</option>
+					</select>
+
+					<label
+						><input
+							id="chkbx"
+							type="checkbox"
+							name="terms"
+							required
+						/>
+						I agree to the <a href="#">terms</a></label
+					>
+
+					<button class="btn" type="submit">Create account</button>
+				</form>
+			</main>
+
+			<aside class="card">
+				<h3 class="section-title">Why join?</h3>
+				<p class="muted">
+					Get access to projects, mentoring, and community contests.
+					Link accounts and showcase achievements.
+				</p>
+				<p class="note">
+					<a href="login.html">Already have an account? Sign in</a>
+				</p>
+			</aside>
+		</div>
+
+		<script>
+			(function () {
+				const items = [
+					["index.html", "Home"],
+					["about.html", "About Us"],
+					["education.html", "Education"],
+					["skills.html", "Skills"],
+					["lists.html", "Lists"],
+					["formats.html", "Formatting"],
+					["tables.html", "Tables"],
+					["media.html", "Media"],
+					["review.html", "Review"],
+					["login.html", "Login"],
+					["signup.html", "Sign Up"],
+					["contact.html", "Contact"],
+				];
+				let html =
+					'<div class="nav-container"><table class="nav-table" role="presentation"><tr>';
+				items.forEach(([h, n]) => {
+					const isActive = n === "Sign Up";
+					html +=
+						'<td><a href="' +
+						h +
+						'" class="nav-link ' +
+						(isActive ? "active" : "") +
+						'">' +
+						n +
+						"</a></td>";
+				});
+				html += "</tr></table></div>";
+				document.getElementById("navWrap").innerHTML = html;
+			})();
+		</script>
+	</body>
+</html>

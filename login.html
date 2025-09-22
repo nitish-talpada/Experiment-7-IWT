@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Login</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body class="page-login">
+		<div id="navWrap" class="topnav"></div>
+
+		<div class="wrap main-wrap">
+			<h1>Sign in</h1>
+			<p class="muted">
+				Welcome back — enter your credentials to continue.
+			</p>
+
+			<form
+				onsubmit="event.preventDefault();alert('Demo login — implement server to authenticate')"
+			>
+				<label for="email">Email</label>
+				<input
+					id="email"
+					name="email"
+					type="email"
+					placeholder="you@example.com"
+					required
+				/>
+
+				<label for="pwd">Password</label>
+				<div class="password-wrapper">
+					<input
+						id="pwd"
+						name="password"
+						type="password"
+						placeholder="••••••••"
+						required
+						class="pwd-input"
+					/>
+					<button
+						id="showBtn"
+						type="button"
+						aria-label="Show password"
+						class="show-btn"
+					>
+						Show
+					</button>
+				</div>
+
+				<label
+					><input id="chkbx" type="checkbox" name="remember" />
+					Remember me</label
+				>
+
+				<button class="btn" type="submit">Sign in</button>
+			</form>
+
+			<p class="muted note">
+				New here? <a href="signup.html">Create an account</a>
+			</p>
+		</div>
+
+		<script>
+			(function () {
+				const items = [
+					["index.html", "Home"],
+					["about.html", "About Us"],
+					["education.html", "Education"],
+					["skills.html", "Skills"],
+					["lists.html", "Lists"],
+					["formats.html", "Formatting"],
+					["tables.html", "Tables"],
+					["media.html", "Media"],
+					["review.html", "Review"],
+					["login.html", "Login"],
+					["signup.html", "Sign Up"],
+					["contact.html", "Contact"],
+				];
+				let t =
+					'<div class="nav-container"><table class="nav-table" role="presentation"><tr>';
+				items.forEach(([h, n]) => {
+					const isActive = n === "Login";
+					t +=
+						'<td><a href="' +
+						h +
+						'" class="nav-link ' +
+						(isActive ? "active" : "") +
+						'">' +
+						n +
+						"</a></td>";
+				});
+				t += "</tr></table></div>";
+				document.getElementById("navWrap").innerHTML = t;
+			})();
+
+			document
+				.getElementById("showBtn")
+				.addEventListener("click", function () {
+					const p = document.getElementById("pwd");
+					p.type = p.type === "password" ? "text" : "password";
+					this.textContent = p.type === "password" ? "Show" : "Hide";
+				});
+		</script>
+	</body>
+</html>
